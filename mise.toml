@@ -14,6 +14,10 @@ run = [
 description = "Run each challenge before and after its instructor solution"
 run = "bash test/run.sh"
 
+[tasks.fmt]
+description = "Format every shell script in place"
+run = "shfmt --write bin/bootcamp test/run.sh challenges instructor"
+
 [tasks.check]
 description = "Run every repository check without writing files"
 depends = ["lint", "test"]
