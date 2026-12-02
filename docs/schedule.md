@@ -8,7 +8,7 @@ quedan de tarea.
 
 | Hora | Bloque | Material |
 | --- | --- | --- |
-| 0:00 | Revision de la preparacion; todos ejecutan `bin/bootcamp list` | modulo 0 |
+| 0:00 | Revision de la preparacion; todos ejecutan `bootcamp list` | modulo 0 |
 | 0:15 | Tres lugares, add -p, mensajes, pull requests | modulo 1 |
 | 0:50 | Abrir `.git`: blob, arbol, commit, refs, con Python en vivo | modulo 2 |
 | 1:40 | Pausa | |

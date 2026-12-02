@@ -1,12 +1,20 @@
 #!/usr/bin/env bash
-# For every challenge: start it, expect check to fail, apply the instructor
-# solution, expect check to pass. Then confirm setup is deterministic.
+# For every challenge: start it, expect check to fail, and when solutions are
+# given, apply one and expect check to pass. Then confirm setup is
+# deterministic.
+#
+# The solutions are not public. Point BOOTCAMP_SOLUTIONS at a directory of
+# NN.sh files to run the full test.
 set -euo pipefail
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-export BOOTCAMP_WORK="$work"
+solutions=${BOOTCAMP_SOLUTIONS:-}
+
+bootcamp() {
+	uv run --quiet --project "$root" bootcamp "$@"
+}
 
 # Solutions run git porcelain, so they need an identity and no user hooks.
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
@@ -14,17 +22,23 @@ export GIT_AUTHOR_NAME=Prueba GIT_AUTHOR_EMAIL=prueba@ejemplo.pe
 export GIT_COMMITTER_NAME=Prueba GIT_COMMITTER_EMAIL=prueba@ejemplo.pe
 
 status=0
-for dir in "$root"/challenges/[0-9]*/; do
+cd "$work"
+for dir in "$root"/src/git_bootcamp/challenges/[0-9]*/; do
 	name=$(basename "$dir")
 	number=${name%%-*}
-	"$root/bin/bootcamp" start "$number" >/dev/null
-	if "$root/bin/bootcamp" check "$number" >"$work/out" 2>&1; then
+	bootcamp start "$number" >/dev/null
+	if bootcamp check "$number" >"$work/out" 2>&1; then
 		echo "FAIL $name: check passes before any work"
 		status=1
 		continue
 	fi
-	(cd "$work/$name" && bash "$root/instructor/solutions/$number.sh")
-	if ! "$root/bin/bootcamp" check "$number" >"$work/out" 2>&1; then
+	if [ -z "$solutions" ]; then
+		echo "ok   $name fails before any work"
+		continue
+	fi
+	# Check runs from inside the challenge without a number, as a participant
+	# would run it.
+	if ! (cd "$name" && bash "$solutions/$number.sh" && bootcamp check) >"$work/out" 2>&1; then
 		echo "FAIL $name: check fails after the solution"
 		cat "$work/out"
 		status=1
@@ -36,8 +50,9 @@ done
 # Two setups of the same challenge give the same commit, so every participant
 # sees the same hashes on the projector.
 for number in 03 06; do
-	a=$(cd "$work" && bash "$root"/challenges/"$number"-*/setup.sh "$work/det-a-$number" && git -C "$work/det-a-$number" rev-parse HEAD)
-	b=$(cd "$work" && bash "$root"/challenges/"$number"-*/setup.sh "$work/det-b-$number" && git -C "$work/det-b-$number" rev-parse HEAD)
+	setup=("$root"/src/git_bootcamp/challenges/"$number"-*/setup.sh)
+	a=$(bash "${setup[0]}" "$work/det-a-$number" && git -C "$work/det-a-$number" rev-parse HEAD)
+	b=$(bash "${setup[0]}" "$work/det-b-$number" && git -C "$work/det-b-$number" rev-parse HEAD)
 	if [ "$a" = "$b" ]; then
 		echo "ok   setup $number is deterministic"
 	else
@@ -46,4 +61,7 @@ for number in 03 06; do
 	fi
 done
 
+if [ -z "$solutions" ]; then
+	echo "BOOTCAMP_SOLUTIONS is not set: solutions were not applied."
+fi
 exit "$status"

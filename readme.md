@@ -6,23 +6,31 @@ practica con retos que un script revisa.
 
 ## Como empezar
 
-Necesitas git 2.30 o mayor, Python 3 y bash. En Windows usa WSL.
+Necesitas git 2.30 o mayor, Python 3.9 o mayor y bash. En Windows usa WSL.
+Instala el comando de los retos con
+[uv](https://docs.astral.sh/uv/getting-started/installation/):
 
 ```sh
-git clone https://github.com/totallynotdavid/git-bootcamp
-cd git-bootcamp
-bin/bootcamp list
-bin/bootcamp start 01
+uv tool install git+https://github.com/totallynotdavid/git-bootcamp
 ```
 
-Lee `challenges/01-commit-a-mano/readme.md` y resuelve el reto dentro de
-`work/01-commit-a-mano`. Despues, desde la raiz del bootcamp:
+Crea un reto en cualquier carpeta:
 
 ```sh
-bin/bootcamp check 01
+bootcamp list
+bootcamp start 01
+cd 01-commit-a-mano
 ```
 
-`bin/bootcamp reset 01` borra tu intento y crea el reto de nuevo.
+`start` muestra el enunciado y `bootcamp show` lo muestra otra vez. Dentro de
+la carpeta del reto:
+
+```sh
+bootcamp check
+```
+
+`bootcamp reset` borra tu intento y crea el reto de nuevo. Para actualizar los
+retos, `uv tool upgrade git-bootcamp`.
 
 ## Modulos
 
@@ -49,18 +57,15 @@ bin/bootcamp check 01
 | 07-datos-grandes | sacar datos y binarios de toda la historia |
 | 08-leer-el-codigo | responder preguntas leyendo el codigo de git |
 
-Cada reto crea un repositorio nuevo en `work/`. Puedes romperlo y empezar de
-nuevo cuantas veces quieras.
+Cada reto crea un repositorio nuevo en la carpeta donde ejecutas
+`bootcamp start`. Puedes romperlo y empezar de nuevo cuantas veces quieras.
+Los enunciados estan en
+[src/git_bootcamp/challenges/](src/git_bootcamp/challenges/).
 
 ## Para instructores
 
-El horario esta en [docs/schedule.md](docs/schedule.md). Las soluciones y las
-notas para dictar el curso estan en [instructor/](instructor/readme.md). Las
-decisiones del diseno, en ingles, estan en
-[docs/course-design.md](docs/course-design.md).
-
-`mise run check` ejecuta shellcheck, shfmt y la prueba que resuelve cada reto
-con su solucion.
+El horario esta en [docs/schedule.md](docs/schedule.md). Como escribir un reto
+y como probarlo esta en [contributing.md](contributing.md).
 
 ## Fuentes
 
@@ -73,6 +78,3 @@ con su solucion.
   al codigo fuente y responder preguntas leyendolo.
 - El codigo de [git v2.53.0](https://github.com/git/git/tree/v2.53.0). Las
   referencias a archivos y lineas de los modulos son de esa version.
-
-[docs/comparison.md](docs/comparison.md) compara el curso con estas fuentes,
-en ingles.

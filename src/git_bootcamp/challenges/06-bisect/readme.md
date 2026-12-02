@@ -9,8 +9,8 @@ Encuentra el primer commit malo y escribe su hash en `respuesta.txt`.
 Empieza con:
 
 ```sh
-bin/bootcamp start 06
-cd work/06-bisect
+bootcamp start 06
+cd 06-bisect
 python simula.py
 ```
 

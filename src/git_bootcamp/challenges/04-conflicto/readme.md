@@ -12,8 +12,8 @@ constante `G`.
 Empieza con:
 
 ```sh
-bin/bootcamp start 04
-cd work/04-conflicto
+bootcamp start 04
+cd 04-conflicto
 ```
 
 ## Antes de resolver
