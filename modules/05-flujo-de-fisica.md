@@ -102,6 +102,19 @@ despues del tag, en el commit `1a2b3c4`, con cambios sin commit. Si ves
 - Los submodulos de git funcionan, pero cada colaborador debe recordar
   `git submodule update --init`. Usalos solo si no hay gestor de paquetes.
 
+## Ramas en un grupo
+
+Un grupo de investigacion necesita poco: `main` siempre funciona, cada cambio
+va en una rama corta que vive dias, y los resultados publicados llevan un tag.
+Modelos como git-flow agregan ramas `develop`, `release` y `hotfix` para
+productos con varias versiones en mantenimiento. Un codigo de analisis casi
+nunca las necesita.
+
+Sube tu rama pronto, aunque no este terminada. Una rama en GitHub no cuesta
+nada y nadie la ve como definitiva. Trabajar semanas solo en tu computadora
+esconde el avance y pierde el trabajo si el disco falla. Abre el pull request
+como borrador (draft) para pedir opinion antes de terminar.
+
 ## Revision de codigo
 
 Un pull request es un lugar para hacer preguntas antes de que el codigo entre
@@ -110,6 +123,20 @@ en `main`. En un grupo de fisica sirve para:
 - que alguien mas verifique las unidades y los signos;
 - que el analisis no dependa de una ruta de tu computadora;
 - que la prueba con datos pequenos pase en GitHub Actions.
+
+Como autor:
+
+- Escribe en la descripcion el contexto, el objetivo y como verificaste el
+  cambio. El revisor no estuvo en tu cabeza.
+- Lee tu propio diff en GitHub antes de pedir revision. Ahi aparecen los
+  `print` olvidados.
+- Manda pull requests pequenos. Cien lineas se revisan bien; dos mil se
+  aprueban sin leer.
+- Tu decides la intencion del cambio. Si un comentario no te convence,
+  explica por que.
+
+Como revisor, pregunta en lugar de ordenar: "¿por que dividimos entre `N-1`
+aqui?" abre una conversacion que "esta mal" cierra.
 
 ## Reto
 

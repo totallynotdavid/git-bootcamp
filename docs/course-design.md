@@ -12,39 +12,9 @@ open, not as a set of incantations.
 
 ## Sources
 
-**MIXI 2025 new-grad Git training.** The slides, the
-[2025BeginnerTrainingGit](https://github.com/mixigroup/2025BeginnerTrainingGit)
-repository and the recorded session. Kept:
-
-- The two-part shape: everyday use first, then internals.
-- The motivation for internals: copying an error message into a search
-  engine fails because the case is never quite the same. Knowing the object
-  model lets you judge a fix before you run it.
-- The misconceptions to correct: a commit stores a diff from its parent, a
-  branch only separates work, reset erases changes. Modules 2 and 4 answer
-  each one.
-- Opening `.git/objects` and unpacking the packfile with
-  `git unpack-objects` so loose objects can be read by hand.
-- Reset explained as rewriting HEAD, the index and the working tree, one more
-  layer per mode. Module 4 adds the source for it.
-- Reflog as the safety net after a bad reset or rebase.
-
-Changed or dropped:
-
-- The opening on versioning by file name (`final_v2.pdf`). The audience
-  already uses git.
-- `checkout` for both switching and restoring. The modules use `switch` and
-  `restore`, which do one thing each.
-- `push --force` after a rebase. The modules teach `--force-with-lease`.
-- The option reference slides. The modules teach a smaller set in context and
-  point to `git help`.
-- Added what MIXI's audience did not need: large data, notebooks, tags for
-  papers, bisect, and reading git's C source.
-
-**LiveOverflow.** The style, not a topic: when the explanation runs out, open
-the source and find the line that decides the behaviour. Every internals claim
-in the modules names a file and line in git v2.53.0, and challenge 08 can only
-be answered from the source.
+The course builds on MIXI's 2025 new-grad Git training and on LiveOverflow's
+habit of reading the source. [comparison.md](comparison.md) compares the course
+with both, topic by topic, and lists what was kept, changed and left out.
 
 ## Decisions
 

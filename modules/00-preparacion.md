@@ -40,6 +40,7 @@ git config --global rebase.autoStash true
 git config --global merge.conflictStyle zdiff3
 git config --global rerere.enabled true
 git config --global push.autoSetupRemote true
+git config --global push.useForceIfIncludes true
 git config --global diff.algorithm histogram
 git config --global fetch.prune true
 ```

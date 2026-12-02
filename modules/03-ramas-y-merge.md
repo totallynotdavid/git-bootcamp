@@ -43,6 +43,11 @@ git log --oneline --graph main ajuste
 El resultado es un commit con dos lineas `parent`. Miralo con
 `git cat-file -p HEAD`.
 
+Dos opciones eligen el caso a la fuerza. `git merge --ff-only` falla si no es
+fast-forward, asi sabes que no se creara un merge. `git merge --no-ff` crea el
+commit de merge aunque bastara mover el puntero, y deja en la historia que esos
+commits llegaron juntos.
+
 `git merge-base` esta en `builtin/merge-base.c:147`. La busqueda real de
 ancestros comunes vive en `commit-reach.c`. Busca `paint_down_to_common`:
 pinta los commits alcanzables desde cada lado y se detiene donde los colores se
@@ -108,6 +113,13 @@ git push --force-with-lease
 `--force` pisa la rama remota sin mirar. `--force-with-lease` solo la pisa si
 sigue donde la viste en tu ultimo fetch. Si un colega subio algo mientras
 tanto, el push falla y no pierdes su trabajo.
+
+Queda un hueco. Muchos editores hacen `git fetch` solos en segundo plano. Ese
+fetch actualiza `origin/ajuste` sin que veas el commit nuevo, y el lease pasa.
+`push.useForceIfIncludes=true`, del modulo 0, agrega `--force-if-includes`: el
+push solo procede si la punta remota se alcanza desde alguna entrada del
+reflog de tu rama, es decir, si alguna vez la integraste. Esta en `remote.c:2596`,
+`is_reachable_in_reflog`.
 
 ## Merge o rebase
 

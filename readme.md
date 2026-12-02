@@ -73,3 +73,6 @@ con su solucion.
   al codigo fuente y responder preguntas leyendolo.
 - El codigo de [git v2.53.0](https://github.com/git/git/tree/v2.53.0). Las
   referencias a archivos y lineas de los modulos son de esa version.
+
+[docs/comparison.md](docs/comparison.md) compara el curso con estas fuentes,
+en ingles.

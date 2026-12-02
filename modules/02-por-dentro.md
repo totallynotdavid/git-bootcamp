@@ -1,5 +1,10 @@
 # 2. Git por dentro
 
+Cuando git falla, lo comun es copiar el mensaje en un buscador y pegar el
+primer comando que aparece. A veces funciona. Otras veces el caso era distinto
+y el comando borra trabajo. Si sabes que guarda git, puedes juzgar una
+solucion antes de ejecutarla.
+
 Git es una base de datos de objetos con nombres que son hashes. Cuando
 entiendas los cuatro tipos de objeto, los comandos dejan de ser magia. En este
 modulo abrimos `.git` y leemos lo que hay, byte por byte.
@@ -74,6 +79,35 @@ git cat-file -p 10e30303
 El arbol une nombres con blobs y con otros arboles. El commit apunta a un
 arbol, a sus padres y guarda autor, fecha y mensaje. El cuarto tipo, `tag`,
 apunta a un commit y le pone nombre y firma.
+
+## Un commit es una foto completa
+
+Haz un segundo commit que agregue una carpeta:
+
+```sh
+mkdir datos && printf 'adios\n' > datos/adios.txt
+git add datos && git commit -m "Agrega datos"
+git ls-tree HEAD~1
+git ls-tree HEAD
+```
+
+```
+100644 blob 24db42bb7b999597a72801da70efd5876059bc0b	hola.txt
+
+040000 tree 26ac684d8c4d7ca37c0326795b7f4065c2d9d64d	datos
+100644 blob 24db42bb7b999597a72801da70efd5876059bc0b	hola.txt
+```
+
+El segundo commit no guarda "se agrego `datos/adios.txt`". Guarda un arbol con
+todos los archivos. `hola.txt` no cambio, asi que los dos arboles apuntan al
+mismo blob `24db42bb`. Git no lo copia: el mismo contenido tiene el mismo
+nombre.
+
+`git rev-list --objects --all` lista cada objeto alcanzable desde alguna rama.
+Hay siete: dos commits, tres arboles y dos blobs. Un diff entre commits no
+esta guardado en ningun lado. `git diff` lo calcula cada vez comparando dos
+arboles, y por eso cambiar de rama es rapido: git escribe la foto del otro
+commit sin reconstruir nada.
 
 ## Ramas y HEAD
 
@@ -152,7 +186,8 @@ te habias hecho: ¿importa el orden de los padres de un merge?
 ## Packfiles
 
 Con miles de objetos, git los junta en un packfile y guarda diferencias entre
-versiones parecidas.
+versiones parecidas. Eso es compresion en el disco. Al leer un objeto del pack,
+git lo reconstruye entero, y el modelo sigue siendo fotos completas.
 
 ```sh
 git gc
