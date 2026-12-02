@@ -20,11 +20,11 @@ El commit debe cumplir esto:
 Empieza con:
 
 ```sh
-bin/bootcamp start 01
-cd work/01-commit-a-mano
+bootcamp start 01
+cd 01-commit-a-mano
 ```
 
-Revisa con `bin/bootcamp check 01` desde la raiz del bootcamp.
+Revisa con `bootcamp check` dentro de la carpeta del reto.
 
 ## Herramientas
 

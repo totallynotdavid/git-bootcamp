@@ -13,8 +13,8 @@ en `.git/objects`, donde `git cat-file -p HASH` pueda leerlo.
 Empieza con:
 
 ```sh
-bin/bootcamp start 02
-cd work/02-objeto-en-python
+bootcamp start 02
+cd 02-objeto-en-python
 ```
 
 ## Lo que necesitas saber

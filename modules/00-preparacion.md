@@ -58,13 +58,19 @@ cat ~/.ssh/id_ed25519.pub
 Pega la clave publica en GitHub, en Settings, SSH and GPG keys. Prueba con
 `ssh -T git@github.com`.
 
-## Clona el bootcamp
+## Instala el comando de los retos
+
+`bootcamp` crea cada reto en una carpeta nueva y revisa tu solucion. Se
+instala con [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
 ```sh
-git clone https://github.com/totallynotdavid/git-bootcamp
-cd git-bootcamp
-bin/bootcamp list
+uv tool install git+https://github.com/totallynotdavid/git-bootcamp
+bootcamp list
 ```
+
+Si ya usas pipx, `pipx install git+https://github.com/totallynotdavid/git-bootcamp`
+hace lo mismo. Guarda los retos en una carpeta tuya, por ejemplo
+`mkdir ~/retos && cd ~/retos`.
 
 ## Clona el codigo de git
 

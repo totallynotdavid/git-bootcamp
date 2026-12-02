@@ -13,8 +13,8 @@ Limpia `main`:
 Empieza con:
 
 ```sh
-bin/bootcamp start 07
-cd work/07-datos-grandes
+bootcamp start 07
+cd 07-datos-grandes
 ```
 
 ## Pistas

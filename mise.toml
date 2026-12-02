@@ -2,21 +2,22 @@
 python = "3.15.2"
 shellcheck = "0.11.0"
 shfmt = "3.15.0"
+uv = "0.12.23"
 
 [tasks.lint]
 description = "Lint and format-check every shell script"
 run = [
-  "shellcheck bin/bootcamp test/run.sh challenges/lib.sh challenges/*/*.sh instructor/solutions/*.sh",
-  "shfmt --diff bin/bootcamp test/run.sh challenges instructor",
+  "shellcheck test/run.sh src/git_bootcamp/challenges/lib.sh src/git_bootcamp/challenges/*/*.sh",
+  "shfmt --diff test/run.sh src/git_bootcamp/challenges",
 ]
 
 [tasks.test]
-description = "Run each challenge before and after its instructor solution"
+description = "Start and check each challenge through the installed command"
 run = "bash test/run.sh"
 
 [tasks.fmt]
 description = "Format every shell script in place"
-run = "shfmt --write bin/bootcamp test/run.sh challenges instructor"
+run = "shfmt --write test/run.sh src/git_bootcamp/challenges"
 
 [tasks.check]
 description = "Run every repository check without writing files"

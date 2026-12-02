@@ -15,8 +15,8 @@ Recupera los dos:
 Empieza con:
 
 ```sh
-bin/bootcamp start 03
-cd work/03-rescate-con-reflog
+bootcamp start 03
+cd 03-rescate-con-reflog
 ```
 
 ## Pistas

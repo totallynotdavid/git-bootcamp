@@ -13,8 +13,8 @@ Deja `rk4` lista para revisar:
 Empieza con:
 
 ```sh
-bin/bootcamp start 05
-cd work/05-rebase-limpio
+bootcamp start 05
+cd 05-rebase-limpio
 ```
 
 ## Pistas

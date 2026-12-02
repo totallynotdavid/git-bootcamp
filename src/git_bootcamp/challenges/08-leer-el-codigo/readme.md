@@ -10,8 +10,8 @@ git clone --depth 1 --branch v2.53.0 https://github.com/git/git ~/git-fuente
 Despues crea el reto y completa `respuestas.txt`:
 
 ```sh
-bin/bootcamp start 08
-cd work/08-leer-el-codigo
+bootcamp start 08
+cd 08-leer-el-codigo
 ```
 
 ## Como buscar
@@ -33,5 +33,5 @@ cd work/08-leer-el-codigo
 Revisa tus respuestas:
 
 ```sh
-bin/bootcamp check 08
+bootcamp check
 ```
