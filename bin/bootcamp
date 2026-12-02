@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# Starts, checks and resets the bootcamp challenges.
+set -euo pipefail
+
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+challenges="$root/challenges"
+work="${BOOTCAMP_WORK:-$root/work}"
+
+usage() {
+	cat <<'EOF'
+Uso: bin/bootcamp <comando> [reto]
+
+  list           lista los retos
+  start NN       crea el repositorio del reto NN en work/
+  check NN       revisa tu solucion del reto NN
+  reset NN       borra tu trabajo del reto NN y lo crea de nuevo
+EOF
+}
+
+# Accepts "3", "03" or the full directory name.
+resolve() {
+	local wanted=$1 dir
+	case $wanted in
+	[0-9]) wanted="0$wanted" ;;
+	esac
+	for dir in "$challenges"/"$wanted"*/; do
+		[ -d "$dir" ] && basename "$dir" && return 0
+	done
+	echo "No existe el reto '$1'. Usa: bin/bootcamp list" >&2
+	return 1
+}
+
+list() {
+	local dir name
+	for dir in "$challenges"/[0-9]*/; do
+		name=$(basename "$dir")
+		printf '  %s  %s\n' "$name" "$(head -n 1 "$dir/readme.md" | sed 's/^# //')"
+	done
+}
+
+start() {
+	local name=$1 target="$work/$1"
+	if [ -e "$target" ]; then
+		echo "Ya existe $target. Usa 'bin/bootcamp reset ${name%%-*}' para empezar de cero." >&2
+		return 1
+	fi
+	mkdir -p "$work"
+	(cd "$work" && bash "$challenges/$name/setup.sh" "$target")
+	echo "Listo. Lee $challenges/$name/readme.md y entra a:"
+	echo "  cd $target"
+}
+
+check() {
+	local name=$1 target="$work/$1"
+	if [ ! -d "$target" ]; then
+		echo "Primero crea el reto: bin/bootcamp start ${name%%-*}" >&2
+		return 1
+	fi
+	(cd "$target" && bash "$challenges/$name/check.sh")
+}
+
+reset() {
+	rm -rf "${work:?}/$1"
+	start "$1"
+}
+
+case ${1:-} in
+list) list ;;
+start | check | reset)
+	[ $# -eq 2 ] || {
+		usage
+		exit 2
+	}
+	name=$(resolve "$2")
+	"$1" "$name"
+	;;
+*)
+	usage
+	exit 2
+	;;
+esac
