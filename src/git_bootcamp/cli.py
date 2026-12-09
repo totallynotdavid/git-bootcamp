@@ -1,4 +1,4 @@
-"""The bootcamp command: lists, starts, shows, checks and resets challenges."""
+"""The bootcamp command: lists, starts, shows, hints, checks and resets challenges."""
 
 import argparse
 import re
@@ -76,10 +76,18 @@ def cmd_list(_args):
     return 0
 
 
-def cmd_show(args):
+def print_file(args, filename):
     name, _ = find_attempt(resolve(args.challenge) if args.challenge else None)
-    print((CHALLENGES / name / "readme.md").read_text(encoding="utf-8"), end="")
+    print((CHALLENGES / name / filename).read_text(encoding="utf-8"), end="")
     return 0
+
+
+def cmd_show(args):
+    return print_file(args, "readme.md")
+
+
+def cmd_hint(args):
+    return print_file(args, "hints.md")
 
 
 def cmd_start(args):
@@ -124,6 +132,7 @@ def parser():
     start.set_defaults(run=cmd_start)
     for verb, run, text in (
         ("show", cmd_show, "print the task"),
+        ("hint", cmd_hint, "print hints for the task"),
         ("check", cmd_check, "check your solution"),
         ("reset", cmd_reset, "delete your work and create the challenge again"),
     ):

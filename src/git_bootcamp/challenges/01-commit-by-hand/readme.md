@@ -25,7 +25,8 @@ bootcamp start 01
 cd 01-commit-by-hand
 ```
 
-Run `bootcamp check` inside the challenge directory to check your work.
+Run `bootcamp check` inside the challenge directory to check your work. If
+you are stuck, `bootcamp hint` prints hints.
 
 ## Tools
 
@@ -36,6 +37,3 @@ Run `bootcamp check` inside the challenge directory to check your work.
 | `git write-tree` | turns the index into trees |
 | `git commit-tree TREE` | makes a commit with the message read from standard input |
 | `git update-ref refs/heads/main HASH` | moves the branch |
-
-After each step, look in `.git/objects` and run `git cat-file -p` on the hash
-you got. Extra question: how many objects are there at the end, and why?

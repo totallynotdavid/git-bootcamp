@@ -22,15 +22,16 @@ bootcamp start 01
 cd 01-commit-by-hand
 ```
 
-`start` prints the task, and `bootcamp show` prints it again. Inside the
-challenge directory:
+`start` prints the task. Inside the challenge directory:
 
-```sh
-bootcamp check
-```
+| Command | What it does |
+| --- | --- |
+| `bootcamp check` | checks your work, one line per condition |
+| `bootcamp show` | prints the task again |
+| `bootcamp hint` | prints hints when you are stuck |
+| `bootcamp reset` | deletes your attempt and creates the challenge again |
 
-`bootcamp reset` deletes your attempt and creates the challenge again. To
-update the challenges, run `uv tool upgrade git-bootcamp`.
+To update the challenges, run `uv tool upgrade git-bootcamp`.
 
 ## Modules
 
@@ -58,13 +59,12 @@ update the challenges, run `uv tool upgrade git-bootcamp`.
 | 08-read-the-source | answer questions by reading the git source |
 
 Each challenge creates a new repository in the directory where you run
-`bootcamp start`. Break it and start over as often as you like. The tasks are
-in [src/git_bootcamp/challenges/](src/git_bootcamp/challenges/).
+`bootcamp start`. Break it and start over as often as you like.
 
-## For teachers
+## Teaching and contributing
 
-The timetable is in [docs/schedule.md](docs/schedule.md). How to write and
-test a challenge is in [contributing.md](contributing.md).
+To run the course, read [docs/teaching.md](docs/teaching.md). To change a
+module or write a challenge, read [contributing.md](contributing.md).
 
 ## Sources
 
