@@ -1,7 +1,7 @@
 [project]
 name = "git-bootcamp"
 version = "0.1.0"
-description = "Retos de git para fisicos que ya programan"
+description = "Git challenges for physicists who already program"
 readme = "readme.md"
 requires-python = ">=3.9"
 dependencies = []

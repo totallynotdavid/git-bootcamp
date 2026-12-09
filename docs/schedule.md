@@ -1,42 +1,41 @@
-# Horario
+# Schedule
 
-Dos sesiones de 4 horas. Los participantes llegan con el modulo 0 hecho. Cada
-bloque de teoria termina en un reto. Los retos que no se terminan en clase
-quedan de tarea.
+Two sessions of 4 hours. Participants arrive with module 0 done. Each theory
+block ends in a challenge. Challenges not finished in class become homework.
 
-## Sesion 1
+## Session 1
 
-| Hora | Bloque | Material |
+| Time | Block | Material |
 | --- | --- | --- |
-| 0:00 | Revision de la preparacion; todos ejecutan `bootcamp list` | modulo 0 |
-| 0:15 | Tres lugares, add -p, mensajes, pull requests | modulo 1 |
-| 0:50 | Abrir `.git`: blob, arbol, commit, refs, con Python en vivo | modulo 2 |
-| 1:40 | Pausa | |
-| 1:50 | Reto 01 en parejas | reto 01 |
-| 2:20 | Reto 02 | reto 02 |
-| 2:50 | Ramas como archivos, merge, conflictos con zdiff3 | modulo 3 |
-| 3:30 | Reto 04 | reto 04 |
-| 3:55 | Cierre y tarea: reto 05 | |
+| 0:00 | Check the setup; everyone runs `bootcamp list` | module 0 |
+| 0:15 | Three places, add -p, messages, pull requests | module 1 |
+| 0:50 | Open `.git`: blob, tree, commit, refs, with live Python | module 2 |
+| 1:40 | Break | |
+| 1:50 | Challenge 01 in pairs | challenge 01 |
+| 2:20 | Challenge 02 | challenge 02 |
+| 2:50 | Branches as files, merge, conflicts with zdiff3 | module 3 |
+| 3:30 | Challenge 04 | challenge 04 |
+| 3:55 | Wrap-up; homework: challenge 05 | |
 
-## Sesion 2
+## Session 2
 
-| Hora | Bloque | Material |
+| Time | Block | Material |
 | --- | --- | --- |
-| 0:00 | Repaso del reto 05; rebase y force-with-lease | modulo 3 |
-| 0:30 | reset leido en `builtin/reset.c`, reflog, fsck, bisect | modulo 4 |
-| 1:15 | Retos 03 y 06 | retos 03, 06 |
-| 2:00 | Pausa | |
-| 2:10 | Datos grandes, notebooks, tags para articulos | modulo 5 |
-| 2:45 | Reto 07 | reto 07 |
-| 3:10 | De un comando a su funcion en C, GIT_TRACE, git grep | modulo 6 |
-| 3:35 | Reto 08 | reto 08 |
-| 3:55 | Cierre | |
+| 0:00 | Review challenge 05; rebase and force-with-lease | module 3 |
+| 0:30 | reset read in `builtin/reset.c`, reflog, fsck, bisect | module 4 |
+| 1:15 | Challenges 03 and 06 | challenges 03, 06 |
+| 2:00 | Break | |
+| 2:10 | Large data, notebooks, tags for papers | module 5 |
+| 2:45 | Challenge 07 | challenge 07 |
+| 3:10 | From a command to its C function, GIT_TRACE, git grep | module 6 |
+| 3:35 | Challenge 08 | challenge 08 |
+| 3:55 | Wrap-up | |
 
-## Notas
+## Notes
 
-- Proyecta una terminal grande y escribe los comandos en vivo. Los modulos
-  son la referencia, no las diapositivas.
-- En el modulo 2, abre un objeto con Python antes de explicar el formato. La
-  pregunta "¿que hay en este archivo?" engancha mas que la respuesta.
-- En los retos, ayuda con preguntas: "¿que reflog conserva ese commit?" en vez
-  de dictar el comando.
+- Project a large terminal and type the commands live. The modules are the
+  reference.
+- In module 2, open an object with Python before you explain the format. The
+  question "what is in this file?" pulls people in more than the answer.
+- During the challenges, help with questions: "which reflog still holds that
+  commit?" works better than dictating the command.

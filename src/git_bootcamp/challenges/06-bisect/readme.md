@@ -1,25 +1,25 @@
-# Bisect: que commit rompio la simulacion
+# Bisect: which commit broke the simulation
 
-`simula.py` integra un oscilador armonico y sale con error cuando la energia
-deriva mas de 1e-3. En la punta de `main` falla. En el primer commit
-funcionaba. Hay 40 commits y todos cambian `simula.py`.
+`simulate.py` integrates a harmonic oscillator and exits with an error when the
+energy drifts more than 1e-3. At the tip of `main` it fails. At the first
+commit it worked. There are 40 commits and every one changes `simulate.py`.
 
-Encuentra el primer commit malo y escribe su hash en `respuesta.txt`.
+Find the first bad commit and write its hash in `answer.txt`.
 
-Empieza con:
+Start with:
 
 ```sh
 bootcamp start 06
 cd 06-bisect
-python simula.py
+python simulate.py
 ```
 
-## Pistas
+## Hints
 
-- `git bisect start`, luego `git bisect bad` y `git bisect good HASH`.
-- `git bisect run python simula.py` hace la busqueda solo, porque el script ya
-  sale con 0 cuando todo esta bien y con 1 cuando falla.
-- Cuenta cuantos pasos necesito git para 40 commits. Compara con log2(40).
-- Termina siempre con `git bisect reset`.
-- En el codigo de git, `find_bisection` en `bisect.c` elige el commit que parte
-  el rango en dos mitades.
+- `git bisect start`, then `git bisect bad` and `git bisect good HASH`.
+- `git bisect run python simulate.py` runs the search for you, because the
+  script already exits with 0 when all is well and with 1 when it fails.
+- Count how many steps git needed for 40 commits. Compare with log2(40).
+- Always finish with `git bisect reset`.
+- In git's source, `find_bisection` in `bisect.c` picks the commit that splits
+  the range into two halves.
