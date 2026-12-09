@@ -12,12 +12,21 @@ Do this before the first session. It takes about 20 minutes.
   checker for challenge 02 needs symbolic links, which Git Bash does not
   create correctly.
 
-Check the versions. The course uses git 2.53, but any version from 2.30 on
-works for the challenges.
+Check the versions. The course uses git 2.53 and needs 2.39 or later. Older
+git stops with `unknown style 'zdiff3'` once you apply the configuration
+below.
 
 ```sh
 git --version
 python3 --version
+```
+
+Ubuntu 22.04 ships git 2.34. Get a current git from the git maintainers'
+package archive:
+
+```sh
+sudo add-apt-repository ppa:git-core/ppa
+sudo apt update && sudo apt install git
 ```
 
 ## Set your identity
@@ -67,11 +76,12 @@ solution. Install it with
 [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
 ```sh
-uv tool install git+https://github.com/totallynotdavid/git-bootcamp
+uv tool install git+https://github.com/totallynotdavid/git-bootcamp@v0.1.0
+bootcamp --version
 bootcamp list
 ```
 
-If you already use pipx, `pipx install git+https://github.com/totallynotdavid/git-bootcamp`
+If you already use pipx, `pipx install git+https://github.com/totallynotdavid/git-bootcamp@v0.1.0`
 does the same. Keep the challenges in a directory of your own, for example
 `mkdir ~/challenges && cd ~/challenges`.
 

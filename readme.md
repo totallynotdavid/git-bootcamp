@@ -6,13 +6,16 @@ practises with challenges that a script checks.
 
 ## Getting started
 
-You need git 2.30 or later, Python 3.9 or later, and bash. On Windows, use
+You need git 2.39 or later, Python 3.9 or later, and bash. On Windows, use
 WSL. Install the challenge command with
 [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
 ```sh
-uv tool install git+https://github.com/totallynotdavid/git-bootcamp
+uv tool install git+https://github.com/totallynotdavid/git-bootcamp@v0.1.0
 ```
+
+The tag fixes the challenges for the length of a course. Your teacher names
+the tag to install.
 
 Create a challenge in any directory:
 

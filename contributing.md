@@ -61,6 +61,27 @@ The solutions are not in this repository. Whoever holds them runs
 `BOOTCAMP_SOLUTIONS=DIR mise run test`, with one `NN.sh` file per challenge in
 `DIR`, and the test also checks that the checker passes after each solution.
 
+CI runs the same test with the solutions on git 2.39, the oldest supported
+version, and on macOS, whose `/bin/bash` is 3.2. It reads them from the
+`BOOTCAMP_SOLUTIONS_TGZ` secret, a base64 gzip tarball of `DIR`. Update the
+secret when a solution changes:
+
+```sh
+tar -C DIR -czf - . | base64 -w0 | gh secret set BOOTCAMP_SOLUTIONS_TGZ
+```
+
+Pull requests from forks get no secrets, so CI runs them without solutions.
+
+## Releasing
+
+Participants install a tag, so a course keeps the same challenges while
+master moves.
+
+1. Set `version` in `pyproject.toml`.
+2. Change the tag in the install lines of `readme.md` and
+   `modules/00-setup.md`.
+3. Merge, then tag the merge commit `vX.Y.Z` and push the tag.
+
 ## Design decisions
 
 The course is for physicists who already write Python or C and have used git a
