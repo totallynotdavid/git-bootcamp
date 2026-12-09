@@ -10,6 +10,10 @@ run `bootcamp`. They do not need this file.
 - Solve every challenge yourself on the machine you will project from. The
   solutions are not published, so the checker is the only answer key in the
   repository.
+- Run `mise run slides:dev` and open the deck for each module. Press P to open
+  the presenter window, which shows the speaker notes, the next slide and a
+  timer. Only the presenter window shows the notes, so put the other window
+  on the projector. [slides/readme.md](../slides/readme.md) lists the keys.
 - Clone git v2.53.0 for module 6 and challenge 08:
   `git clone --depth 1 --branch v2.53.0 https://github.com/git/git ~/git-source`.
 

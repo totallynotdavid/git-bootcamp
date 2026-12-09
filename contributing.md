@@ -7,7 +7,7 @@ The repository has three readers, and each file is written for one of them.
 | Reader | Reads |
 | --- | --- |
 | Participant | `readme.md`, `modules/`, and the challenge text through `bootcamp` |
-| Teacher | `docs/teaching.md` |
+| Teacher | `docs/teaching.md` and the slides, with their speaker notes |
 | Maintainer | this file |
 
 Keep teaching advice out of the modules and the challenge text. A participant
@@ -23,6 +23,8 @@ reads them alone, after the course.
   standard library.
 - `docs/teaching.md` holds the timetable and, for each challenge, the usual
   mistakes and the question a teacher asks.
+- `slides/` holds one deck per module and the engine that builds them.
+  `slides/readme.md` explains how to write a deck.
 
 ## Writing a challenge
 
@@ -48,7 +50,9 @@ reads them alone, after the course.
 mise run check
 ```
 
-This runs shellcheck, shfmt and `test/run.sh`. The test creates each
+This runs shellcheck, shfmt and `test/run.sh`, then typechecks the slide
+engine and builds every deck. The build runs every demo command in the decks,
+so a demo that no longer gives the expected result fails the check. The test creates each
 challenge with the installed command, checks that `bootcamp hint` prints its
 hints, that the checker fails before the challenge is solved, and that
 `setup.sh` gives the same hashes twice.
@@ -88,5 +92,8 @@ open.
   repositories.
 - **Windows through WSL.** The challenges are bash scripts, and the
   challenge 02 checker needs symlinks.
+- **Demo output from the build.** A deck's commands run when it builds, and
+  the slides show their real output, hashes and graphs. A slide cannot drift
+  from what git prints, and every demo runs before every lecture.
 - **Hints behind a command.** The task and the hints are separate files, so a
   participant tries first and asks for help on purpose.
