@@ -63,7 +63,8 @@ Each challenge creates a new repository in the directory where you run
 
 ## Teaching and contributing
 
-To run the course, read [docs/teaching.md](docs/teaching.md). To change a
+To run the course, read [docs/teaching.md](docs/teaching.md). The lecture
+decks, with speaker notes, are in [slides/](slides/readme.md). To change a
 module or write a challenge, read [contributing.md](contributing.md).
 
 ## Sources
