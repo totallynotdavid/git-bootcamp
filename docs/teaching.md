@@ -38,13 +38,13 @@ finished in class become homework.
 | 2:20 | Challenge 02 | challenge 02 |
 | 2:50 | Branches as files, merge, conflicts with zdiff3 | module 3 |
 | 3:30 | Challenge 04 | challenge 04 |
-| 3:55 | Wrap-up; homework: challenge 05 | |
+| 3:55 | Wrap-up; homework: challenges 10, 05 and 09 | |
 
 ### Session 2
 
 | Time | Block | Material |
 | --- | --- | --- |
-| 0:00 | Review challenge 05; rebase and force-with-lease | module 3 |
+| 0:00 | Review challenges 05 and 09; rebase and force-with-lease | module 3 |
 | 0:30 | reset read in `builtin/reset.c`, reflog, fsck, bisect | module 4 |
 | 1:15 | Challenges 03 and 06 | challenges 03, 06 |
 | 2:00 | Break | |
@@ -163,3 +163,28 @@ Usual mistakes:
 - Writing a number where the question asks for the name of a constant.
 
 Ask: "Show me the line where that value is set."
+
+### 09 shared-remote
+
+Usual mistakes:
+
+- Trusting `git status`, which says "ahead 1" until a fetch shows Grace's
+  commits.
+- `git pull` without `--rebase` when `pull.rebase` is not set. The merge
+  commit fails the check.
+- Rebasing `fit` onto `main` before taking Grace's commit, then pushing with
+  `--force`. Her commit is gone from the server.
+
+Ask: "Which commits does the server have that your clone has not seen yet?"
+
+### 10 split-commits
+
+Usual mistakes:
+
+- `git add .` or `git commit -a`, which take the print and `notes.txt`.
+- Answering `y` to the first hunk without splitting it, which stages the
+  print with the fix.
+- Committing `period()` first. The order of the two commits is part of the
+  task.
+
+Ask: "Before you commit, what does `git diff --staged` show?"

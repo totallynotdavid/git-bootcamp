@@ -134,3 +134,4 @@ the team uses one convention.
 
 - 04: a conflict between two versions of physical constants.
 - 05: clean up a branch full of "wip" commits and put it on top of `main`.
+- 09: publish your work after a colleague pushed to the same branches.

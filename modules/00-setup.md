@@ -76,12 +76,12 @@ solution. Install it with
 [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
 ```sh
-uv tool install git+https://github.com/totallynotdavid/git-bootcamp@v0.1.0
+uv tool install git+https://github.com/totallynotdavid/git-bootcamp@v0.2.0
 bootcamp --version
 bootcamp list
 ```
 
-If you already use pipx, `pipx install git+https://github.com/totallynotdavid/git-bootcamp@v0.1.0`
+If you already use pipx, `pipx install git+https://github.com/totallynotdavid/git-bootcamp@v0.2.0`
 does the same. Keep the challenges in a directory of your own, for example
 `mkdir ~/challenges && cd ~/challenges`.
 
