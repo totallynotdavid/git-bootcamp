@@ -1,5 +1,4 @@
 [tools]
-bun = "1.4.5"
 python = "3.15.2"
 shellcheck = "0.11.0"
 shfmt = "3.15.0"
@@ -20,29 +19,6 @@ run = "bash test/run.sh"
 description = "Format every shell script in place"
 run = "shfmt --write test/run.sh src/git_bootcamp/challenges"
 
-[tasks."slides:install"]
-description = "Install the slide engine's packages from the lockfile"
-dir = "slides"
-run = "bun install --frozen-lockfile"
-
-[tasks."slides:dev"]
-description = "Serve the decks with live reload"
-dir = "slides"
-depends = ["slides:install"]
-run = "bun run dev"
-
-[tasks."slides:build"]
-description = "Build every deck into slides/dist"
-dir = "slides"
-depends = ["slides:install"]
-run = "bun run build"
-
-[tasks."slides:check"]
-description = "Typecheck the slide engine and build every deck"
-dir = "slides"
-depends = ["slides:install"]
-run = ["bun run typecheck", "bun run build"]
-
 [tasks.check]
 description = "Run every repository check"
-depends = ["lint", "test", "slides:check"]
+depends = ["lint", "test"]

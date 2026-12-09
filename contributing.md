@@ -23,8 +23,9 @@ reads them alone, after the course.
   standard library.
 - `docs/teaching.md` holds the timetable and, for each challenge, the usual
   mistakes and the question a teacher asks.
-- `slides/` holds one deck per module and the engine that builds them.
-  `slides/readme.md` explains how to write a deck.
+- The lecture decks live in
+  [risinghq/talks.rising.sh](https://github.com/risinghq/talks.rising.sh/tree/master/talks/git-bootcamp),
+  Its readme explains how to write one.
 
 ## Writing a challenge
 
@@ -115,6 +116,6 @@ open.
   challenge 02 checker needs symlinks.
 - **Demo output from the build.** A deck's commands run when it builds, and
   the slides show their real output, hashes and graphs. A slide cannot drift
-  from what git prints, and every demo runs before every lecture.
+  from what git prints, and every demo runs on each build of the site.
 - **Hints behind a command.** The task and the hints are separate files, so a
   participant tries first and asks for help on purpose.
