@@ -14,6 +14,8 @@ run `bootcamp`. They do not need this file.
   the presenter window, which shows the speaker notes, the next slide and a
   timer. Only the presenter window shows the notes, so put the other window
   on the projector. [slides/readme.md](../slides/readme.md) lists the keys.
+  The decks built from master are also at
+  <https://totallynotdavid.github.io/git-bootcamp/>.
 - Clone git v2.53.0 for module 6 and challenge 08:
   `git clone --depth 1 --branch v2.53.0 https://github.com/git/git ~/git-source`.
 

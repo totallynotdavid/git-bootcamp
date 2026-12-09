@@ -103,7 +103,9 @@ function runSteps(s: Session, steps: Step[], where: string): string {
       const want = st.fails ? "fail" : "succeed";
       throw new Error(`${where}: expected "${st.text}" to ${want}, it exited ${status}:\n${output}`);
     }
-    lines.push(`$ ${st.text}`);
+    // Bash's PS2 prompt marks a continued line, and the console grammar
+    // highlights a line as a command only after a prompt.
+    lines.push(`$ ${st.text.split("\n").map((l) => l.trim()).join("\n> ")}`);
     const shown = output.replaceAll(s.home, "~").replace(/\n$/, "");
     if (shown) lines.push(shown);
   }

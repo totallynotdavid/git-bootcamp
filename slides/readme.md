@@ -10,6 +10,10 @@ mise run slides:build   # write the static site to slides/dist
 mise run slides:check   # typecheck the engine and build every deck
 ```
 
+Every push to master publishes `slides/dist` to
+<https://totallynotdavid.github.io/git-bootcamp/> through
+`.github/workflows/pages.yml`.
+
 ## Presenting
 
 | Key | Action |
@@ -63,7 +67,8 @@ git status --short
 ```
 ````
 
-- Each line is one command. A line that ends in `\` continues on the next.
+- Each line is one command. A line that ends in `\` continues on the next,
+  and the slide shows the continued line after a `>` prompt.
 - A line that starts with `#` is shown and not run.
 - A command that starts with `!` must fail. Any other command must succeed.
   An unexpected exit status fails the build, with the file, the line and the
