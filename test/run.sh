@@ -18,8 +18,8 @@ bootcamp() {
 
 # Solutions run git porcelain, so they need an identity and no user hooks.
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
-export GIT_AUTHOR_NAME=Prueba GIT_AUTHOR_EMAIL=prueba@ejemplo.pe
-export GIT_COMMITTER_NAME=Prueba GIT_COMMITTER_EMAIL=prueba@ejemplo.pe
+export GIT_AUTHOR_NAME=Tester GIT_AUTHOR_EMAIL=tester@example.org
+export GIT_COMMITTER_NAME=Tester GIT_COMMITTER_EMAIL=tester@example.org
 
 status=0
 cd "$work"

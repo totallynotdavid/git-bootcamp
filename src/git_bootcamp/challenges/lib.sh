@@ -6,10 +6,10 @@
 isolate_git() {
 	export GIT_CONFIG_GLOBAL=/dev/null
 	export GIT_CONFIG_NOSYSTEM=1
-	export GIT_AUTHOR_NAME="Ada Fisica"
-	export GIT_AUTHOR_EMAIL="ada@ejemplo.pe"
-	export GIT_COMMITTER_NAME="Ada Fisica"
-	export GIT_COMMITTER_EMAIL="ada@ejemplo.pe"
+	export GIT_AUTHOR_NAME="Ada Lovelace"
+	export GIT_AUTHOR_EMAIL="ada@example.org"
+	export GIT_COMMITTER_NAME="Ada Lovelace"
+	export GIT_COMMITTER_EMAIL="ada@example.org"
 	export TZ=UTC
 	BOOTCAMP_CLOCK=1767225600 # 2026-01-01T00:00:00Z
 }
@@ -39,20 +39,24 @@ python_cmd() {
 BOOTCAMP_FAILURES=0
 
 pass() {
-	printf '  bien   %s\n' "$1"
+	printf '  ok    %s\n' "$1"
 }
 
 fail() {
-	printf '  falta  %s\n' "$1"
+	printf '  todo  %s\n' "$1"
 	BOOTCAMP_FAILURES=$((BOOTCAMP_FAILURES + 1))
 }
 
 verdict() {
 	if [ "$BOOTCAMP_FAILURES" -eq 0 ]; then
-		echo "Reto superado."
+		echo "Challenge solved."
 		exit 0
 	fi
-	echo "Quedan $BOOTCAMP_FAILURES puntos por resolver."
+	if [ "$BOOTCAMP_FAILURES" -eq 1 ]; then
+		echo "1 item left."
+	else
+		echo "$BOOTCAMP_FAILURES items left."
+	fi
 	exit 1
 }
 

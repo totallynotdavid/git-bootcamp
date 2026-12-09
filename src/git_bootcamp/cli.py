@@ -32,7 +32,7 @@ def resolve(wanted):
     for name in challenge_names():
         if name == wanted or name.startswith(wanted + "-"):
             return name
-    raise BootcampError(f"No existe el reto '{wanted}'. Usa: bootcamp list")
+    raise BootcampError(f"There is no challenge '{wanted}'. Run: bootcamp list")
 
 
 def find_attempt(name):
@@ -52,7 +52,7 @@ def find_attempt(name):
         if place.name in names:
             return place.name, place
     raise BootcampError(
-        "No estas dentro de un reto. Entra a su carpeta o di cual: bootcamp check 01"
+        "You are not inside a challenge. Go into its directory or name it: bootcamp check 01"
     )
 
 
@@ -64,10 +64,10 @@ def run_script(name, script, cwd, *args):
 def create(name, target):
     if target.exists():
         raise BootcampError(
-            f"Ya existe {target}. Usa 'bootcamp reset {name[:2]}' para empezar de cero."
+            f"{target} already exists. Run 'bootcamp reset {name[:2]}' to start over."
         )
     if run_script(name, "setup.sh", target.parent, str(target)) != 0:
-        raise BootcampError(f"No se pudo crear el reto {name}.")
+        raise BootcampError(f"Could not create challenge {name}.")
 
 
 def cmd_list(_args):
@@ -77,58 +77,58 @@ def cmd_list(_args):
 
 
 def cmd_show(args):
-    name, _ = find_attempt(resolve(args.reto) if args.reto else None)
+    name, _ = find_attempt(resolve(args.challenge) if args.challenge else None)
     print((CHALLENGES / name / "readme.md").read_text(encoding="utf-8"), end="")
     return 0
 
 
 def cmd_start(args):
-    name = resolve(args.reto)
+    name = resolve(args.challenge)
     target = Path.cwd() / name
     create(name, target)
     print((CHALLENGES / name / "readme.md").read_text(encoding="utf-8"))
-    print(f"Listo. Entra al reto y trabaja ahi:\n  cd {name}")
-    print("Vuelve a leer el enunciado con 'bootcamp show' y revisa con 'bootcamp check'.")
+    print(f"Ready. Go into the challenge and work there:\n  cd {name}")
+    print("Read the task again with 'bootcamp show' and check your work with 'bootcamp check'.")
     return 0
 
 
 def cmd_check(args):
-    name, target = find_attempt(resolve(args.reto) if args.reto else None)
+    name, target = find_attempt(resolve(args.challenge) if args.challenge else None)
     if not target.is_dir():
-        raise BootcampError(f"No encuentro {target}. Primero: bootcamp start {name[:2]}")
+        raise BootcampError(f"{target} does not exist. First run: bootcamp start {name[:2]}")
     return run_script(name, "check.sh", target)
 
 
 def cmd_reset(args):
-    name, target = find_attempt(resolve(args.reto) if args.reto else None)
+    name, target = find_attempt(resolve(args.challenge) if args.challenge else None)
     inside = Path.cwd() == target or target in Path.cwd().parents
     if target.is_dir():
         shutil.rmtree(target)
     create(name, target)
-    print(f"Reto {name} creado de nuevo en {target}")
+    print(f"Challenge {name} created again in {target}")
     if inside:
         # The shell still points at the deleted directory.
-        print(f"Tu terminal sigue en la carpeta borrada. Vuelve a entrar:\n  cd {target}")
+        print(f"Your shell is still in the deleted directory. Go in again:\n  cd {target}")
     return 0
 
 
 def parser():
     p = argparse.ArgumentParser(
         prog="bootcamp",
-        description="Retos del git-bootcamp. Cada reto es una carpeta nueva donde ejecutas el comando.",
+        description="git-bootcamp challenges. Each challenge is a new directory where you run the command.",
     )
-    sub = p.add_subparsers(dest="command", required=True, metavar="comando")
-    sub.add_parser("list", help="lista los retos").set_defaults(run=cmd_list)
-    start = sub.add_parser("start", help="crea la carpeta del reto NN aqui")
-    start.add_argument("reto", metavar="NN")
+    sub = p.add_subparsers(dest="command", required=True, metavar="command")
+    sub.add_parser("list", help="list the challenges").set_defaults(run=cmd_list)
+    start = sub.add_parser("start", help="create the directory for challenge NN here")
+    start.add_argument("challenge", metavar="NN")
     start.set_defaults(run=cmd_start)
     for verb, run, text in (
-        ("show", cmd_show, "muestra el enunciado"),
-        ("check", cmd_check, "revisa tu solucion"),
-        ("reset", cmd_reset, "borra tu trabajo y crea el reto de nuevo"),
+        ("show", cmd_show, "print the task"),
+        ("check", cmd_check, "check your solution"),
+        ("reset", cmd_reset, "delete your work and create the challenge again"),
     ):
-        command = sub.add_parser(verb, help=f"{text}; sin NN usa el reto donde estas")
-        command.add_argument("reto", metavar="NN", nargs="?")
+        command = sub.add_parser(verb, help=f"{text}; without NN, the challenge you are in")
+        command.add_argument("challenge", metavar="NN", nargs="?")
         command.set_defaults(run=run)
     return p
 
@@ -136,7 +136,7 @@ def parser():
 def main(argv=None):
     args = parser().parse_args(argv)
     if shutil.which("bash") is None:
-        print("Los retos necesitan bash. En Windows usa WSL.", file=sys.stderr)
+        print("The challenges need bash. On Windows, use WSL.", file=sys.stderr)
         return 1
     try:
         return args.run(args)

@@ -1,38 +1,38 @@
-# Contribuir
+# Contributing
 
-## Como esta armado
+## Layout
 
-- `modules/` tiene la teoria, un archivo por modulo.
-- `src/git_bootcamp/challenges/NN-nombre/` tiene cada reto. El paquete de
-  Python los instala junto con el comando `bootcamp`.
-- `src/git_bootcamp/cli.py` es el comando. Solo usa la biblioteca estandar de
-  Python 3.9.
+- `modules/` holds the theory, one file per module.
+- `src/git_bootcamp/challenges/NN-name/` holds each challenge. The Python
+  package installs them along with the `bootcamp` command.
+- `src/git_bootcamp/cli.py` is the command. It uses only the Python 3.9
+  standard library.
 
-## Como se escribe un reto
+## Writing a challenge
 
-- `setup.sh DIR` crea el repositorio en `DIR`. Usa `isolate_git` y `commit` de
-  `challenges/lib.sh`: fijan identidad, fecha y configuracion, asi que dos
-  ejecuciones dan los mismos hashes.
-- `check.sh` corre dentro de la carpeta del participante. Llama `pass` o
-  `fail` por cada condicion y termina con `verdict`.
-- `readme.md` dice el objetivo, como empezar y pistas. La primera linea es el
-  titulo que muestra `bootcamp list`.
-- Comprueba el estado final del repositorio. No compruebes los comandos que
-  uso el participante, salvo cuando el reto prohibe uno, como el 01.
-- Si el revisor guarda respuestas, guardalas como hashes, como el reto 08.
-  Leer el revisor no debe ser mas facil que resolver el reto.
+- `setup.sh DIR` creates the repository in `DIR`. Use `isolate_git` and
+  `commit` from `challenges/lib.sh`. They fix the identity, the date and the
+  configuration, so two runs give the same hashes.
+- `check.sh` runs inside the participant's directory. It calls `pass` or
+  `fail` for each condition and ends with `verdict`.
+- `readme.md` states the goal, how to start, and hints. Its first line is the
+  title that `bootcamp list` shows.
+- Check the final state of the repository. Do not check which commands the
+  participant used, unless the challenge forbids one, as 01 does.
+- If the checker stores answers, store them as hashes, as challenge 08 does.
+  Reading the checker must not be easier than solving the challenge.
 
-## Pruebas
+## Tests
 
 ```sh
 mise run check
 ```
 
-Ejecuta shellcheck, shfmt y `test/run.sh`. La prueba crea cada reto con el
-comando instalado, comprueba que el revisor falla antes de resolverlo y que
-`setup.sh` da los mismos hashes dos veces.
+This runs shellcheck, shfmt and `test/run.sh`. The test creates each
+challenge with the installed command, checks that the checker fails before
+the challenge is solved, and checks that `setup.sh` gives the same hashes
+twice.
 
-Las soluciones no estan en este repositorio. Quien las tiene ejecuta
-`BOOTCAMP_SOLUTIONS=DIR mise run test`, con un archivo `NN.sh` por reto en
-`DIR`, y la prueba tambien comprueba que el revisor pasa despues de cada
-solucion.
+The solutions are not in this repository. Whoever holds them runs
+`BOOTCAMP_SOLUTIONS=DIR mise run test`, with one `NN.sh` file per challenge in
+`DIR`, and the test also checks that the checker passes after each solution.
