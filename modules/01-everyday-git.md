@@ -94,3 +94,8 @@ where it goes.
 3. Read `git log --stat` and `git show HEAD~1`.
 4. Push the repository to GitHub as private and open a pull request from a
    branch.
+
+## Challenges
+
+- 10: split an afternoon of uncommitted work into two commits with
+  `git add -p`.

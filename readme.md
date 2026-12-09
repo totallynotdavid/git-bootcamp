@@ -11,7 +11,7 @@ WSL. Install the challenge command with
 [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
 ```sh
-uv tool install git+https://github.com/totallynotdavid/git-bootcamp@v0.1.0
+uv tool install git+https://github.com/totallynotdavid/git-bootcamp@v0.2.0
 ```
 
 The tag fixes the challenges for the length of a course. Your teacher names
@@ -60,9 +60,11 @@ To update the challenges, run `uv tool upgrade git-bootcamp`.
 | 06-bisect | find the commit that broke a simulation |
 | 07-large-data | remove data and binaries from the whole history |
 | 08-read-the-source | answer questions by reading the git source |
+| 09-shared-remote | publish work after a colleague pushed to the same branches |
+| 10-split-commits | split uncommitted work into two commits with `git add -p` |
 
-Each challenge creates a new repository in the directory where you run
-`bootcamp start`. Break it and start over as often as you like.
+`bootcamp start` creates each challenge in a new directory under the current
+one. Break it and start over as often as you like.
 
 ## Teaching and contributing
 
