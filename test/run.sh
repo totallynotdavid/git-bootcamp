@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# For every challenge: start it, expect check to fail, and when solutions are
-# given, apply one and expect check to pass. Then confirm setup is
-# deterministic.
+# For every challenge: start it, expect hint to print the hints and check to
+# fail. When solutions are given, apply one and expect check to pass. Then
+# confirm setup is deterministic.
 #
 # The solutions are not public. Point BOOTCAMP_SOLUTIONS at a directory of
 # NN.sh files to run the full test.
@@ -27,6 +27,11 @@ for dir in "$root"/src/git_bootcamp/challenges/[0-9]*/; do
 	name=$(basename "$dir")
 	number=${name%%-*}
 	bootcamp start "$number" >/dev/null
+	if ! (cd "$name" && bootcamp hint) | command grep -q '^# Hints'; then
+		echo "FAIL $name: bootcamp hint does not print the hints"
+		status=1
+		continue
+	fi
 	if bootcamp check "$number" >"$work/out" 2>&1; then
 		echo "FAIL $name: check passes before any work"
 		status=1

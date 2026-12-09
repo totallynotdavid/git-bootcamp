@@ -27,8 +27,5 @@ Git stores a blob like this:
 4. The path is `.git/objects/`, then the first 2 characters of the hash, `/`,
    and the remaining 38.
 
-Check each step in reverse: open an object that git already wrote, decompress
-it with `zlib.decompress` and look at its bytes.
-
-In git's source, `format_object_header` in `object-file.c` builds the header,
-and `write_loose_object` in the same file compresses and writes it.
+Run `bootcamp check` to check your work. If you are stuck, `bootcamp hint`
+prints hints.

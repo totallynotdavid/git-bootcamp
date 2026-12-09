@@ -1,12 +1,28 @@
 # Contributing
 
+## Readers
+
+The repository has three readers, and each file is written for one of them.
+
+| Reader | Reads |
+| --- | --- |
+| Participant | `readme.md`, `modules/`, and the challenge text through `bootcamp` |
+| Teacher | `docs/teaching.md` |
+| Maintainer | this file |
+
+Keep teaching advice out of the modules and the challenge text. A participant
+reads them alone, after the course.
+
 ## Layout
 
-- `modules/` holds the theory, one file per module.
+- `modules/` holds the theory, one file per module, written to the
+  participant.
 - `src/git_bootcamp/challenges/NN-name/` holds each challenge. The Python
   package installs them along with the `bootcamp` command.
 - `src/git_bootcamp/cli.py` is the command. It uses only the Python 3.9
   standard library.
+- `docs/teaching.md` holds the timetable and, for each challenge, the usual
+  mistakes and the question a teacher asks.
 
 ## Writing a challenge
 
@@ -15,12 +31,16 @@
   configuration, so two runs give the same hashes.
 - `check.sh` runs inside the participant's directory. It calls `pass` or
   `fail` for each condition and ends with `verdict`.
-- `readme.md` states the goal, how to start, and hints. Its first line is the
-  title that `bootcamp list` shows.
+- `readme.md` states the goal and how to start. Its first line is the title
+  that `bootcamp list` shows. `bootcamp start` and `bootcamp show` print it.
+- `hints.md` holds the hints that `bootcamp hint` prints. Its first line is
+  `# Hints: ...`. A hint names a tool or asks a question. It never gives the
+  command sequence that solves the challenge.
 - Check the final state of the repository. Do not check which commands the
   participant used, unless the challenge forbids one, as 01 does.
 - If the checker stores answers, store them as hashes, as challenge 08 does.
   Reading the checker must not be easier than solving the challenge.
+- Add the challenge's usual mistakes and a question to `docs/teaching.md`.
 
 ## Tests
 
@@ -29,10 +49,44 @@ mise run check
 ```
 
 This runs shellcheck, shfmt and `test/run.sh`. The test creates each
-challenge with the installed command, checks that the checker fails before
-the challenge is solved, and checks that `setup.sh` gives the same hashes
-twice.
+challenge with the installed command, checks that `bootcamp hint` prints its
+hints, that the checker fails before the challenge is solved, and that
+`setup.sh` gives the same hashes twice.
 
 The solutions are not in this repository. Whoever holds them runs
 `BOOTCAMP_SOLUTIONS=DIR mise run test`, with one `NN.sh` file per challenge in
 `DIR`, and the test also checks that the checker passes after each solution.
+
+## Design decisions
+
+The course is for physicists who already write Python or C and have used git a
+little: `add`, `commit`, `push`, and a fix copied from a forum when something
+broke. They read code comfortably. The course treats git as a program they can
+open.
+
+- **Internals before workflow.** Module 2 comes before branches and undo.
+  Reset, rebase and reflog are easy once a branch is a file with a hash and a
+  commit is an object that never changes.
+- **Checked challenges.** Each challenge builds a deterministic repository and
+  a script checks the end state. Participants get feedback without waiting for
+  the teacher, and CI runs every challenge.
+- **Python in challenge 02.** Writing `hash-object -w` in about ten lines
+  makes the object format stick. The checker runs it with only `python` on
+  `PATH`, so it cannot call git.
+- **Physics in the scenarios.** Constants, integrators, a harmonic oscillator
+  and raw detector data make the challenges look like the participants' own
+  repositories.
+- **Pinned git version.** Source references use v2.53.0. When the pin moves,
+  update every `file:line` in `modules/` and the questions and stored answers
+  in challenge 08.
+- **Course configuration.** Module 0 sets `pull.rebase`,
+  `merge.conflictStyle zdiff3`, `rerere.enabled`, `push.autoSetupRemote` and
+  others. Each one removes a default that confuses newcomers, and each is
+  explained where it first matters.
+- **filter-branch in challenge 07.** It ships with git, so the challenge needs
+  no extra install. Module 5 recommends `git filter-repo` for real
+  repositories.
+- **Windows through WSL.** The challenges are bash scripts, and the
+  challenge 02 checker needs symlinks.
+- **Hints behind a command.** The task and the hints are separate files, so a
+  participant tries first and asks for help on purpose.
