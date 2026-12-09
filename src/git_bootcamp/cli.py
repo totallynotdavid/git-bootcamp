@@ -5,11 +5,16 @@ import re
 import shutil
 import subprocess
 import sys
+from importlib import metadata
 from pathlib import Path
 
 # The challenges ship inside the package. A wheel installs them as plain files,
 # so bash can run their scripts from this path.
 CHALLENGES = Path(__file__).parent / "challenges"
+
+# Module 0's configuration needs git 2.37, and CI tests the course on 2.39.
+# Older git fails on merge.conflictStyle=zdiff3 in every command that reads it.
+MIN_GIT = (2, 39)
 
 
 class BootcampError(Exception):
@@ -120,11 +125,36 @@ def cmd_reset(args):
     return 0
 
 
+def git_version():
+    """Returns git's (major, minor), or None when git is missing or unreadable."""
+    try:
+        out = subprocess.run(["git", "--version"], capture_output=True, text=True).stdout
+    except OSError:
+        return None
+    found = re.search(r"(\d+)\.(\d+)", out)
+    return (int(found[1]), int(found[2])) if found else None
+
+
+def warn_old_git():
+    version = git_version()
+    if version is None:
+        print("git is not installed. See modules/00-setup.md.", file=sys.stderr)
+    elif version < MIN_GIT:
+        have = ".".join(map(str, version))
+        need = ".".join(map(str, MIN_GIT))
+        print(
+            f"Your git is {have}. The course needs {need} or later. "
+            "See 'Install git and Python' in modules/00-setup.md.",
+            file=sys.stderr,
+        )
+
+
 def parser():
     p = argparse.ArgumentParser(
         prog="bootcamp",
         description="git-bootcamp challenges. Each challenge is a new directory where you run the command.",
     )
+    p.add_argument("--version", action="version", version=f"%(prog)s {metadata.version('git-bootcamp')}")
     sub = p.add_subparsers(dest="command", required=True, metavar="command")
     sub.add_parser("list", help="list the challenges").set_defaults(run=cmd_list)
     start = sub.add_parser("start", help="create the directory for challenge NN here")
@@ -147,6 +177,7 @@ def main(argv=None):
     if shutil.which("bash") is None:
         print("The challenges need bash. On Windows, use WSL.", file=sys.stderr)
         return 1
+    warn_old_git()
     try:
         return args.run(args)
     except BootcampError as problem:

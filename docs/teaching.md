@@ -6,7 +6,9 @@ run `bootcamp`. They do not need this file.
 ## Before the course
 
 - Ask participants to finish [module 0](../modules/00-setup.md) at home. The
-  first session starts with everyone running `bootcamp list`.
+  first session starts with everyone running `bootcamp --version` and
+  `bootcamp list`. Everyone should show the same version. Pick the tag before
+  the course and keep it until the end.
 - Solve every challenge yourself on the machine you will project from. The
   solutions are not published, so the checker is the only answer key in the
   repository.

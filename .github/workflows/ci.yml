@@ -14,6 +14,12 @@ concurrency:
 permissions:
   contents: read
 
+# The solutions are private (contributing.md, "Tests"). A pull request from a
+# fork gets no secrets, so its jobs only check that every challenge fails
+# before any work.
+env:
+  SOLUTIONS_TGZ: ${{ secrets.BOOTCAMP_SOLUTIONS_TGZ }}
+
 jobs:
   check:
     name: Check
@@ -25,4 +31,67 @@ jobs:
 
       - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
 
+      - name: Unpack the solutions
+        if: env.SOLUTIONS_TGZ != ''
+        run: |
+          mkdir "$RUNNER_TEMP/solutions"
+          printf '%s' "$SOLUTIONS_TGZ" | base64 --decode | tar -xz -C "$RUNNER_TEMP/solutions"
+          echo "BOOTCAMP_SOLUTIONS=$RUNNER_TEMP/solutions" >>"$GITHUB_ENV"
+
       - run: mise run check
+
+  floor:
+    name: Oldest supported git
+    runs-on: ubuntu-latest
+    container: debian:bookworm
+    steps:
+      - name: Install git and Python
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git python3 ca-certificates
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Unpack the solutions
+        if: env.SOLUTIONS_TGZ != ''
+        run: |
+          mkdir "$RUNNER_TEMP/solutions"
+          printf '%s' "$SOLUTIONS_TGZ" | base64 --decode | tar -xz -C "$RUNNER_TEMP/solutions"
+          echo "BOOTCAMP_SOLUTIONS=$RUNNER_TEMP/solutions" >>"$GITHUB_ENV"
+
+      - run: git --version
+      - run: bash test/run.sh
+        env:
+          UV_PYTHON_DOWNLOADS: never
+
+  macos:
+    name: macOS
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      # The runner may put Homebrew's bash 5 first on PATH. A participant's Mac
+      # runs the challenge scripts with the system bash 3.2.
+      - name: Use the system bash
+        run: |
+          mkdir "$RUNNER_TEMP/bin"
+          ln -s /bin/bash "$RUNNER_TEMP/bin/bash"
+          echo "$RUNNER_TEMP/bin" >>"$GITHUB_PATH"
+
+      - name: Unpack the solutions
+        if: env.SOLUTIONS_TGZ != ''
+        run: |
+          mkdir "$RUNNER_TEMP/solutions"
+          printf '%s' "$SOLUTIONS_TGZ" | base64 --decode | tar -xz -C "$RUNNER_TEMP/solutions"
+          echo "BOOTCAMP_SOLUTIONS=$RUNNER_TEMP/solutions" >>"$GITHUB_ENV"
+
+      - run: bash --version && git --version
+      - run: bash test/run.sh
