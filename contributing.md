@@ -17,8 +17,13 @@ reads them alone, after the course.
 
 - `modules/` holds the theory, one file per module, written to the
   participant.
-- `src/git_bootcamp/challenges/NN-name/` holds each challenge. The Python
-  package installs them along with the `bootcamp` command.
+- `src/git_bootcamp/challenges/` holds each exercise (`M.N-name/`, for
+  module M) and each challenge (`NN-name/`). The Python package installs them
+  along with the `bootcamp` command. The id is the part before the first `-`.
+- `src/git_bootcamp/course.txt` sets the course order and the module of each
+  exercise and challenge. `bootcamp list` and `bootcamp next` follow it.
+  Progress is a list of solved names in
+  `$XDG_STATE_HOME/git-bootcamp/solved`.
 - `src/git_bootcamp/cli.py` is the command. It uses only the Python 3.9
   standard library.
 - `docs/teaching.md` holds the timetable and, for each challenge, the usual
@@ -27,7 +32,11 @@ reads them alone, after the course.
   [risinghq/talks.rising.sh](https://github.com/risinghq/talks.rising.sh/tree/master/talks/git-bootcamp),
   Its readme explains how to write one.
 
-## Writing a challenge
+## Writing an exercise or a challenge
+
+An exercise asks for one thing a module teaches, and takes a few minutes. A
+challenge combines several and takes 20 minutes or more. Both use the same four
+files, and each needs a line in `course.txt` under its module.
 
 - `setup.sh DIR` creates the repository in `DIR`. Use `isolate_git` and
   `commit` from `challenges/lib.sh`. They fix the identity, the date and the
@@ -38,12 +47,16 @@ reads them alone, after the course.
   that `bootcamp list` shows. `bootcamp start` and `bootcamp show` print it.
 - `hints.md` holds the hints that `bootcamp hint` prints. Its first line is
   `# Hints: ...`. A hint names a tool or asks a question. It never gives the
-  command sequence that solves the challenge.
+  command sequence that solves the task.
+- An exercise's `readme.md` lists every condition its checker tests, so the
+  participant knows what done means before starting.
 - Check the final state of the repository. Do not check which commands the
   participant used, unless the challenge forbids one, as 01 does.
-- If the checker stores answers, store them as hashes, as challenge 08 does.
-  Reading the checker must not be easier than solving the challenge.
-- Add the challenge's usual mistakes and a question to `docs/teaching.md`.
+- If the checker stores answers, store them as hashes, as challenge 08 and
+  exercise 1.3 do. Reading the checker must not be easier than solving the
+  task. A checker that stores a commit or tree hash needs its `setup.sh` in the
+  determinism test at the end of `test/run.sh`.
+- Add a challenge's usual mistakes and a question to `docs/teaching.md`.
 
 ## Tests
 
@@ -51,16 +64,16 @@ reads them alone, after the course.
 mise run check
 ```
 
-This runs shellcheck, shfmt and `test/run.sh`, then typechecks the slide
-engine and builds every deck. The build runs every demo command in the decks,
-so a demo that no longer gives the expected result fails the check. The test creates each
-challenge with the installed command, checks that `bootcamp hint` prints its
-hints, that the checker fails before the challenge is solved, and that
-`setup.sh` gives the same hashes twice.
+This runs shellcheck, shfmt and `test/run.sh`. The test creates each exercise
+and challenge with the installed command, and checks that `bootcamp hint`
+prints its hints and that the checker fails before any work. It also checks
+that `course.txt` names every one exactly once, that `list` and `next` follow
+progress, and that `setup.sh` gives the same hashes twice.
 
 The solutions are not in this repository. Whoever holds them runs
-`BOOTCAMP_SOLUTIONS=DIR mise run test`, with one `NN.sh` file per challenge in
-`DIR`, and the test also checks that the checker passes after each solution.
+`BOOTCAMP_SOLUTIONS=DIR mise run test`, with one `ID.sh` file per exercise and
+challenge in `DIR` (`1.3.sh`, `05.sh`), and the test also checks that the
+checker passes after each solution.
 
 CI runs the same test with the solutions on git 2.39, the oldest supported
 version, and on macOS, whose `/bin/bash` is 3.2. It reads them from the

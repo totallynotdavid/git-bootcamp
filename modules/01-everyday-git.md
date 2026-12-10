@@ -86,14 +86,19 @@ results/
 Anything the code generates stays out. So does large data. Module 5 explains
 where it goes.
 
-## Practice
+## Exercises
 
-1. Create a repository with `git init` and a Python script.
-2. Make three commits. In one of them, use `git add -p` to save only half of
-   your changes.
-3. Read `git log --stat` and `git show HEAD~1`.
-4. Push the repository to GitHub as private and open a pull request from a
-   branch.
+Each exercise is one short task that `bootcamp check` checks. `bootcamp next`
+creates the first one you have not solved.
+
+- 1.1: commit one staged change, unstage another and discard a third.
+- 1.2: commit one of two changes in a file with `git add -p`.
+- 1.3: answer three questions from `git log`.
+- 1.4: replace a `wip` message with one that says what and why.
+- 1.5: ignore generated files and remove them from the repository.
+
+Then push a repository of your own to GitHub as private, and open a pull
+request from a branch.
 
 ## Challenges
 

@@ -49,7 +49,7 @@ fail() {
 
 verdict() {
 	if [ "$BOOTCAMP_FAILURES" -eq 0 ]; then
-		echo "Challenge solved."
+		echo "Solved."
 		exit 0
 	fi
 	if [ "$BOOTCAMP_FAILURES" -eq 1 ]; then
