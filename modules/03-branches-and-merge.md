@@ -130,6 +130,13 @@ branch, your local commits go on top and the history stays linear. To bring a
 finished branch into `main`, the pull request decides. What matters is that
 the team uses one convention.
 
+## Exercises
+
+- 3.1: bring `main` up to a branch with a fast-forward.
+- 3.2: merge two branches that changed different files.
+- 3.3: save a commit made on a detached `HEAD`.
+- 3.4: rebase a branch onto `main`.
+
 ## Challenges
 
 - 04: a conflict between two versions of physical constants.

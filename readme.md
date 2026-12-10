@@ -51,9 +51,10 @@ To update the challenges, run `uv tool upgrade git-bootcamp`.
 
 ## Exercises and challenges
 
-An exercise is a short task on one command, numbered by its module: 1.1 to 1.5
-belong to module 1. A challenge is a longer task that combines a module's
-ideas:
+An exercise is a short task on one command, numbered by its module: 3.2
+is the second exercise of module 3. Modules 1 to 5 have 18 exercises, and
+each module's page lists its own. A challenge is a longer task that combines
+a module's ideas:
 
 | Challenge | What you practise |
 | --- | --- |

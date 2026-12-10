@@ -207,6 +207,12 @@ git unpack-objects < ../demo/.git/objects/pack/pack-*.pack
 find .git/objects -type f
 ```
 
+## Exercises
+
+- 2.1: read a blob, a tree and a commit with `git cat-file -p`.
+- 2.2: find which files share a blob, and whether a rename makes a new one.
+- 2.3: create a branch with `git update-ref`.
+
 ## Challenges
 
 - 01: a commit without `git add` or `git commit`.

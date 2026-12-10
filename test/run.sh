@@ -88,7 +88,7 @@ fi
 
 # Two setups of the same item give the same commit, so every participant sees
 # the same hashes on the projector, and checks can store hashes.
-for id in 03 06 1.3 1.4; do
+for id in 03 06 1.3 1.4 2.3 3.1 3.2 3.3 3.4 4.1 4.2 4.3 4.4 5.1 5.2; do
 	setup=("$challenges/$id"-*/setup.sh)
 	a=$(bash "${setup[0]}" "$work/det-a-$id" && git -C "$work/det-a-$id" rev-parse HEAD)
 	b=$(bash "${setup[0]}" "$work/det-b-$id" && git -C "$work/det-b-$id" rev-parse HEAD)
