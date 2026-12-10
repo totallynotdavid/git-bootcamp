@@ -22,8 +22,10 @@ run `bootcamp`. They do not need this file.
 
 ## Timetable
 
-Two sessions of 4 hours. Each theory block ends in a challenge. Challenges not
-finished in class become homework.
+Two sessions of 4 hours. Each theory block ends with its exercises, then a
+challenge. The last slide of each deck lists them. Participants start with
+`bootcamp start M.1` and move on with `bootcamp next`. Challenges not done in
+class become homework.
 
 ### Session 1
 
@@ -31,27 +33,30 @@ finished in class become homework.
 | --- | --- | --- |
 | 0:00 | Check the setup; everyone runs `bootcamp list` | module 0 |
 | 0:15 | Three places, add -p, messages, pull requests | module 1 |
-| 0:50 | Open `.git`: blob, tree, commit, refs, with live Python | module 2 |
-| 1:40 | Break | |
-| 1:50 | Challenge 01 in pairs | challenge 01 |
-| 2:20 | Challenge 02 | challenge 02 |
+| 0:45 | Exercises | 1.1 to 1.5 |
+| 1:10 | Open `.git`: blob, tree, commit, refs, with live Python | module 2 |
+| 1:55 | Break | |
+| 2:05 | Exercises | 2.1 to 2.3 |
+| 2:20 | Challenge 01 in pairs | challenge 01 |
 | 2:50 | Branches as files, merge, conflicts with zdiff3 | module 3 |
-| 3:30 | Challenge 04 | challenge 04 |
-| 3:55 | Wrap-up; homework: challenges 10, 05 and 09 | |
+| 3:25 | Exercises | 3.1 to 3.4 |
+| 3:50 | Wrap-up; homework: challenges 10, 02, 04, 05 and 09 | |
 
 ### Session 2
 
 | Time | Block | Material |
 | --- | --- | --- |
-| 0:00 | Review challenges 05 and 09; rebase and force-with-lease | module 3 |
+| 0:00 | Review challenges 04, 05 and 09; rebase and force-with-lease | module 3 |
 | 0:30 | reset read in `builtin/reset.c`, reflog, fsck, bisect | module 4 |
-| 1:15 | Challenges 03 and 06 | challenges 03, 06 |
-| 2:00 | Break | |
-| 2:10 | Large data, notebooks, tags for papers | module 5 |
+| 1:10 | Exercises | 4.1 to 4.4 |
+| 1:30 | Challenge 03 | challenge 03 |
+| 1:55 | Break | |
+| 2:05 | Large data, notebooks, tags for papers | module 5 |
+| 2:35 | Exercises | 5.1 and 5.2 |
 | 2:45 | Challenge 07 | challenge 07 |
 | 3:10 | From a command to its C function, GIT_TRACE, git grep | module 6 |
 | 3:35 | Challenge 08 | challenge 08 |
-| 3:55 | Wrap-up | |
+| 3:55 | Wrap-up; homework: challenge 06 | |
 
 ## In the room
 
