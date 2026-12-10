@@ -11,7 +11,7 @@ WSL. Install the challenge command with
 [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
 ```sh
-uv tool install git+https://github.com/totallynotdavid/git-bootcamp@v0.2.0
+uv tool install git+https://github.com/totallynotdavid/git-bootcamp@v0.3.0
 ```
 
 The tag fixes the challenges for the length of a course. Your teacher names
