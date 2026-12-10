@@ -2,7 +2,7 @@
 
 A git course for physicists who already program. It starts from what is
 inside `.git`, reads the git source when the documentation runs out, and
-practises with challenges that a script checks.
+practises with exercises and challenges that a script checks.
 
 ## Getting started
 
@@ -17,22 +17,23 @@ uv tool install git+https://github.com/totallynotdavid/git-bootcamp@v0.2.0
 The tag fixes the challenges for the length of a course. Your teacher names
 the tag to install.
 
-Create a challenge in any directory:
+In any directory, create the first task you have not solved:
 
 ```sh
-bootcamp list
-bootcamp start 01
-cd 01-commit-by-hand
+bootcamp next
+cd 1.1-three-places
 ```
 
-`start` prints the task. Inside the challenge directory:
+`next` prints the task. `bootcamp list` shows every exercise and challenge in
+course order, with a mark on the ones you solved. `bootcamp start ID` creates
+one by its id, such as `1.3` or `05`. Inside its directory:
 
 | Command | What it does |
 | --- | --- |
-| `bootcamp check` | checks your work, one line per condition |
+| `bootcamp check` | checks your work, one line per condition, and records it when it passes |
 | `bootcamp show` | prints the task again |
 | `bootcamp hint` | prints hints when you are stuck |
-| `bootcamp reset` | deletes your attempt and creates the challenge again |
+| `bootcamp reset` | deletes your attempt and creates it again |
 
 To update the challenges, run `uv tool upgrade git-bootcamp`.
 
@@ -48,7 +49,11 @@ To update the challenges, run `uv tool upgrade git-bootcamp`.
 | [5. Git in a research group](modules/05-git-in-a-research-group.md) | large data, notebooks, tags for papers |
 | [6. Reading the git source](modules/06-reading-git-source.md) | from a command to its C function |
 
-## Challenges
+## Exercises and challenges
+
+An exercise is a short task on one command, numbered by its module: 1.1 to 1.5
+belong to module 1. A challenge is a longer task that combines a module's
+ideas:
 
 | Challenge | What you practise |
 | --- | --- |
@@ -63,8 +68,8 @@ To update the challenges, run `uv tool upgrade git-bootcamp`.
 | 09-shared-remote | publish work after a colleague pushed to the same branches |
 | 10-split-commits | split uncommitted work into two commits with `git add -p` |
 
-`bootcamp start` creates each challenge in a new directory under the current
-one. Break it and start over as often as you like.
+Each one is created in a new directory under the current one. Break it and
+start over as often as you like.
 
 ## Teaching and contributing
 
