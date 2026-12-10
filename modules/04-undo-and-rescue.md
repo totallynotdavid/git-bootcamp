@@ -132,6 +132,13 @@ The choice of midpoint is in `bisect.c:281`, `do_find_bisection`. With merges
 in the history, splitting a list in two is not enough: the function counts
 how many commits each candidate reaches and picks the one closest to half.
 
+## Exercises
+
+- 4.1: squash three commits into one with `git reset --soft`.
+- 4.2: move a commit made on `main` to a new branch.
+- 4.3: undo a shared commit with `git revert`.
+- 4.4: restore one file from an old commit with `git restore --source`.
+
 ## Challenges
 
 - 03: someone deleted a branch with a week of work and moved `main` back.

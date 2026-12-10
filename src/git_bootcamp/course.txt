@@ -9,16 +9,29 @@
 1.5-gitignore
 10-split-commits
 2 Inside git
+2.1-read-objects
+2.2-snapshots-and-renames
+2.3-branch-by-hand
 01-commit-by-hand
 02-object-in-python
 3 Branches and merge
+3.1-fast-forward
+3.2-merge-commit
+3.3-detached-head
+3.4-rebase-a-branch
 04-conflict
 05-clean-rebase
 09-shared-remote
 4 Undo and rescue
+4.1-squash-with-reset
+4.2-move-a-commit
+4.3-revert
+4.4-restore-a-file
 03-reflog-rescue
 06-bisect
 5 Git in a research group
+5.1-tag-a-release
+5.2-which-version
 07-large-data
 6 Reading the git source
 08-read-the-source

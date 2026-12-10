@@ -64,3 +64,36 @@ verdict() {
 show() {
 	git cat-file -p "$1:$2" 2>/dev/null
 }
+
+# Prints answer N from answers.txt in lower case, trimmed, with runs of spaces
+# made one, and without a leading "./" or a trailing "()".
+answer() {
+	sed -n "s/^$1=//p" answers.txt 2>/dev/null | head -n 1 |
+		tr '[:upper:]' '[:lower:]' |
+		sed 's/[[:space:]]\{1,\}/ /g; s/^ //; s/ $//; s/^\.\///; s/()$//'
+}
+
+# check_answer N EXPECTED [object]
+#
+# EXPECTED is the blob hash of the normalized answer, so reading a checker does
+# not give the answer away. With "object", the answer names a git object by a
+# hash of 4 or more digits, and its full hash is compared.
+check_answer() {
+	local given
+	given=$(answer "$1")
+	if [ -z "$given" ]; then
+		fail "answer $1 is missing"
+		return
+	fi
+	if [ "${3:-}" = object ]; then
+		case $given in
+		*[!0-9a-f]* | ? | ?? | ???) given= ;;
+		*) given=$(git rev-parse --verify --quiet "$given") ;;
+		esac
+	fi
+	if [ "$(printf '%s' "$given" | git hash-object --stdin)" = "$2" ]; then
+		pass "answer $1"
+	else
+		fail "answer $1 is not right"
+	fi
+}

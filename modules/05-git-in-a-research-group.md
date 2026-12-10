@@ -140,6 +140,11 @@ As the author:
 As the reviewer, ask instead of ordering: "why do we divide by `N-1` here?"
 opens a conversation that "this is wrong" closes.
 
+## Exercises
+
+- 5.1: mark the commit behind a paper with an annotated tag.
+- 5.2: find the commit and the release that made an old result.
+
 ## Challenge
 
 - 07: a colleague committed 3 MB of data and a compiled binary. Remove them
