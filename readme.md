@@ -1,5 +1,11 @@
 # git-bootcamp
 
+> [!NOTE]
+> The course now lives in
+> [learn.rising.sh](https://github.com/risinghq/learn.rising.sh/tree/master/courses/git),
+> where `rising` replaces the `bootcamp` command. New changes go there. A course
+> already running on a `bootcamp` tag keeps working.
+
 A git course for physicists who already program. It starts from what is
 inside `.git`, reads the git source when the documentation runs out, and
 practises with exercises and challenges that a script checks.
